@@ -1,0 +1,28 @@
+{
+  "name": "gravitykit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local tools for Antigravity desktop and agy",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "gravitykit": "./bin/gravitykit.mjs"
+  },
+  "scripts": {
+    "start": "node bin/gravitykit.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test --test-concurrency=2 test/*.test.mjs",
+    "verify": "npm run check && npm run lint && npm test",
+    "smoke": "node scripts/browser.mjs",
+    "lint": "eslint . && prettier --check bin src scripts test eslint.config.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^16.5.0",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.6.2"
+  }
+}
