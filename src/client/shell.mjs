@@ -2,7 +2,7 @@
 export function mount(info, features, binding, secret) {
   if (!document.body || window.top !== window) return false;
   const reopen = document.querySelector('[data-gk-panel="settings"]')?.open;
-  window.__gravityKit?.dispose();
+  window.__antigenius?.dispose();
   const { opts, translations } = info;
   const active = new AbortController();
   const teardown = [];
@@ -220,7 +220,7 @@ export function mount(info, features, binding, secret) {
       try {
         fn();
       } catch (err) {
-        console.warn('[GravityKit]', err.message);
+        console.warn('[Antigenius]', err.message);
       }
     }
   }
@@ -241,15 +241,15 @@ export function mount(info, features, binding, secret) {
     all('[data-gk]').forEach((node) => node.remove());
     delete html.dataset.gravity;
     delete html.dataset.gravitySkin;
-    delete window.__gravityKit;
+    delete window.__antigenius;
   }
-  window.__gravityKit = { reply, dispose, version: info.version };
+  window.__antigenius = { reply, dispose, version: info.version };
   for (const [index, feature] of features.entries()) {
     if (index && !opts.active) break;
     try {
       feature(api);
     } catch (error) {
-      console.warn('[GravityKit]', error.message);
+      console.warn('[Antigenius]', error.message);
     }
   }
   sync();

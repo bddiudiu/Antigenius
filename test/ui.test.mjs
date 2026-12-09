@@ -6,7 +6,7 @@ const { build } = await import('../src/desktop/payload.mjs');
 const tick = async (ms = 32) => new Promise((r) => setTimeout(r, ms));
 const id = '54cdc414-f9eb-4407-a791-e9c5cf1ceef6';
 async function page(t, opts = {}, body = '', props = {}, handle = () => null) {
-  put('.gemini/gravitykit/settings.json', { autoCheck: false, ...opts });
+  put('.gemini/antigenius/settings.json', { autoCheck: false, ...opts });
   const bundle = await build();
   const fixture = new JSDOM('<!DOCTYPE html><html><head></head><body>' + body + '</body></html>', {
     url: 'http://127.0.0.1/c/' + id,
@@ -23,12 +23,12 @@ async function page(t, opts = {}, body = '', props = {}, handle = () => null) {
   w.pipe = (message) => {
     const data = JSON.parse(message);
     assert.equal(data.secret, 'sandbox');
-    Promise.resolve(handle(data.method, data.args)).then((value) => w.__gravityKit?.reply(data.id, value));
+    Promise.resolve(handle(data.method, data.args)).then((value) => w.__antigenius?.reply(data.id, value));
   };
   const boot = () => w.eval(bundle.render('pipe', 'sandbox'));
   boot();
   t.after(() => {
-    w.__gravityKit?.dispose();
+    w.__antigenius?.dispose();
     w.close();
     assert.deepEqual(log, []);
   });
@@ -48,7 +48,7 @@ test('hot mount has one dock, loads localized settings and restores host content
   assert.ok(q('dialog[open]'));
   q('input[data-testid]').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   assert.equal(q('dialog'), null);
-  w.__gravityKit.dispose();
+  w.__antigenius.dispose();
   assert.equal(q('nav button').textContent, 'Appearance');
   assert.equal(q('[data-gk]'), null);
 });
@@ -85,7 +85,7 @@ test('turn details and code folding are reversible', async (t) => {
   assert.equal(q('pre').dataset.gkCode, 'short');
   q('.gk-code-toggle').click();
   assert.equal(q('pre').dataset.gkCode, 'full');
-  w.__gravityKit.dispose();
+  w.__antigenius.dispose();
   assert.equal(q('pre').dataset.gkCode, undefined);
 });
 test('model picker defers to locked native menu and honors effort visibility', async (t) => {

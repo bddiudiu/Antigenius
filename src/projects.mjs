@@ -57,7 +57,7 @@ export function localFile(target, initialId) {
   if (!path.isAbsolute(file)) file = path.join(workspace(initialId), file);
   file = path.resolve(file);
   const item = projectList().find((p) => inside(p.folder, file));
-  if (!item) throw new Error('Add this project to GravityKit first');
+  if (!item) throw new Error('Add this project to Antigenius first');
   const root = workspace(item.id);
   if (excluded.test(path.relative(root, file))) throw new Error('Private path');
   return noLinks(file, root);
@@ -122,10 +122,10 @@ export function manageTask({ id, task, remove = false, revision }) {
   if ((task.key || remove) && !old) throw new Error('Unknown task');
   const key = old?.key || randomUUID();
   if (!/^[0-9a-f-]{36}$/.test(key)) throw new Error('Invalid task id');
-  const target = noLinks(path.join(gem, 'config/sidecars', 'gravitykit-' + id + '-' + key, 'sidecar.json'));
+  const target = noLinks(path.join(gem, 'config/sidecars', 'antigenius-' + id + '-' + key, 'sidecar.json'));
   const onDisk = read(target, null);
   if (onDisk !== null && digest(onDisk) !== old?.hash)
-    throw new Error('Schedule was modified outside GravityKit');
+    throw new Error('Schedule was modified outside Antigenius');
   meta.tasks = meta.tasks.filter((t) => t.key !== key);
   if (!remove) {
     const { name, prompt, model, frequency, time, zone, day, custom } = task;

@@ -60,7 +60,7 @@ export function sample(blob) {
 
 export function profiles() {
   const dirs = [gem];
-  if (process.env.GRAVITYKIT_HOME) return dirs;
+  if (process.env.ANTIGENIUS_HOME) return dirs;
   if (process.platform === 'win32') {
     for (const dist of names('\\\\wsl.localhost\\')) {
       const parent = path.join('\\\\wsl.localhost\\', dist, 'home');

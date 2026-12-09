@@ -21,7 +21,7 @@ test('desktop installation is repeatable and only restores owned preferences', (
   assert.match(get(pb), /SKIN_DEVELOPER/);
   cli('install', '--cli-only');
   assert.equal(cli('doctor').desktop, true);
-  assert.equal(get(rules).split('gravitykit:begin').length, 2);
+  assert.equal(get(rules).split('antigenius:begin').length, 2);
   fs.appendFileSync(file(rules), 'New instructions');
   put(conf, { ...read(conf), other: 'keep' });
   put(cfg, { statusLine: { command: 'user override' } });
@@ -74,7 +74,7 @@ test('service definitions use platform-appropriate launchers', async () => {
   const { servicePlan } = await import('../src/service.mjs');
   assert.match(servicePlan('linux').body, /Restart=on-failure/);
   assert.match(servicePlan('win32').body, /WScript/);
-  assert.match(servicePlan('darwin').body, /gravitykit\.mjs/);
+  assert.match(servicePlan('darwin').body, /antigenius\.mjs/);
 });
 test('terminal status fits multilingual output and rejects malformed input', () => {
   const event = {

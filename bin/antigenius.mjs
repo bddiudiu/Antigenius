@@ -13,7 +13,7 @@ import { serve } from '../src/desktop/server.mjs';
 const [action = 'help', ...args] = process.argv.slice(2);
 const flags = new Set(args);
 const help = [
-  'GravityKit ' + version(),
+  'Antigenius ' + version(),
   '  install [--cli-only | --cli | --no-cli] [--no-service] [--no-steps] [--no-rules]',
   '  serve                       Connect to Antigravity on localhost',
   '  launch                      Start Antigravity with local debugging',
@@ -105,6 +105,6 @@ try {
   if (result !== undefined)
     console.log(typeof result === 'string' ? result : JSON.stringify(result, null, 2));
 } catch (error) {
-  console.error('GravityKit:', error.message);
+  console.error('Antigenius:', error.message);
   process.exitCode = 1;
 }

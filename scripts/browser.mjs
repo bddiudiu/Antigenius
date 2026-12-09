@@ -9,7 +9,7 @@ import http from 'node:http';
 import { once } from 'node:events';
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'gk-browser-'));
-process.env.GRAVITYKIT_HOME = temp;
+process.env.ANTIGENIUS_HOME = temp;
 const { Channel, Desktop } = await import('../src/desktop/transport.mjs');
 const { build } = await import('../src/desktop/payload.mjs');
 const { request } = await import('../src/broker.mjs');
@@ -25,7 +25,7 @@ const server = http.createServer((_, res) => {
     'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'",
   });
   res.end(
-    '<!doctype html><title>GravityKit test fixture</title><body><nav data-testid="settings-sidebar"><button>Settings</button></nav>' +
+    '<!doctype html><title>Antigenius test fixture</title><body><nav data-testid="settings-sidebar"><button>Settings</button></nav>' +
       '<article data-testid="agent-response">' +
       Array.from({ length: 6 }, (_, i) => '<a href="file:///tmp/f' + i + '.md">file</a> ').join('') +
       '</article></body>',
@@ -73,7 +73,7 @@ try {
   }
   assert.ok(ready, 'Fixture not ready');
   assert.equal(await app.probe(), null, 'Ordinary localhost must be rejected');
-  assert.equal(await ev('!!window.__gravityKit'), false);
+  assert.equal(await ev('!!window.__antigenius'), false);
   // Simulate the host boundary in this test tab only. No identifying override exists in production.
   await ev(
     "Object.defineProperty(window,'electronNative',{value:Object.freeze({getZoomLevel:Math.abs,zoomIn:Math.floor,zoomOut:Math.ceil,resetZoom:Math.round,getPathForFile:Math.sqrt,openExternal:Math.cos})});true",
@@ -85,9 +85,9 @@ try {
   assert.equal(await ev("document.querySelector('nav button').textContent"), '设置');
   await ev("document.querySelector('#gk-dock').click()");
   assert.ok(await ev("!!document.querySelector('dialog[open]')"));
-  if (process.env.GRAVITYKIT_PREVIEW) {
+  if (process.env.ANTIGENIUS_PREVIEW) {
     const img = await channel.call('Page.captureScreenshot', { format: 'png' });
-    fs.writeFileSync(process.env.GRAVITYKIT_PREVIEW, Buffer.from(img.data, 'base64'));
+    fs.writeFileSync(process.env.ANTIGENIUS_PREVIEW, Buffer.from(img.data, 'base64'));
   }
   await ev(
     "const el=document.querySelector('[name=visibleFiles]');el.value=2;el.dispatchEvent(new Event('input'));document.querySelector('footer button').click()",
@@ -99,7 +99,7 @@ try {
   await app.sync(next);
   assert.equal(await ev("document.querySelectorAll('.gk-file:not([hidden])').length"), 2);
   assert.equal(await ev("document.querySelectorAll('#gk-dock').length"), 1);
-  await ev('window.__gravityKit.dispose()');
+  await ev('window.__antigenius.dispose()');
   assert.equal(await ev("document.querySelectorAll('[data-gk]').length"), 0);
   assert.equal(await ev("document.querySelector('nav button').textContent"), 'Settings');
   console.log(

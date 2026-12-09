@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { preferences } from './options.mjs';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
-export const home = path.resolve(process.env.GRAVITYKIT_HOME || os.homedir());
+export const home = path.resolve(process.env.ANTIGENIUS_HOME || os.homedir());
 export const gem = path.join(home, '.gemini');
-export const data = path.join(gem, 'gravitykit');
+export const data = path.join(gem, 'antigenius');
 export const join = (...parts) => path.join(data, ...parts);
 export const configPath = join('settings.json');
 export const receipt = join('installation.json');

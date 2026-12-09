@@ -12,7 +12,7 @@ function inspectSurface() {
     settings: has('settings-sidebar'),
     overview: has('overview-panel'),
     projects: has('project-header'),
-    mounted: !!window.__gravityKit,
+    mounted: !!window.__antigenius,
   };
 }
 

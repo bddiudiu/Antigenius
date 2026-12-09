@@ -26,8 +26,8 @@ const cli = path.join(gem, 'antigravity-cli/settings.json');
 const stateFile = path.join(gem, 'antigravity/antigravity_state.pbtxt');
 const host = path.join(gem, 'config/config.json');
 const rules = path.join(gem, 'AGENTS.md');
-const start = '<!-- gravitykit:begin -->';
-const end = '<!-- gravitykit:end -->';
+const start = '<!-- antigenius:begin -->';
+const end = '<!-- antigenius:end -->';
 const block = [
   start,
   '## Working together',
@@ -50,7 +50,7 @@ function hasCli() {
   const executable = process.platform === 'win32' ? 'agy.exe' : 'agy';
   return (
     fs.existsSync(path.dirname(cli)) ||
-    (!process.env.GRAVITYKIT_HOME &&
+    (!process.env.ANTIGENIUS_HOME &&
       (process.env.PATH || '').split(path.delimiter).some((dir) => fs.existsSync(path.join(dir, executable))))
   );
 }
@@ -142,7 +142,7 @@ function restoreText(file, owned, replacement, created, warnings) {
 }
 
 export function fonts() {
-  if (process.platform !== 'darwin' || process.env.GRAVITYKIT_HOME) return [];
+  if (process.platform !== 'darwin' || process.env.ANTIGENIUS_HOME) return [];
   const folder = '/Applications/Claude.app/Contents/Resources/fonts';
   const added = [];
   const record = object(receipt);
@@ -191,12 +191,12 @@ export function install(flags) {
     if (terminal && !flags.has('--no-cli-statusline')) {
       diskField(record, 'status', cli, ['statusLine'], cliValue(), warnings, !flags.has('--replace-status'));
     }
-    if (desktop && !flags.has('--no-service') && !process.env.GRAVITYKIT_HOME) {
+    if (desktop && !flags.has('--no-service') && !process.env.ANTIGENIUS_HOME) {
       const previous = record.service;
       const plan = servicePlan();
       const current = read(noLinks(plan.file), null);
       if (current !== null && current !== previous && current !== plan.body)
-        throw new Error('Existing service file is not managed by GravityKit');
+        throw new Error('Existing service file is not managed by Antigenius');
       record.service = plan.body;
       save(receipt, record);
       try {
@@ -222,7 +222,7 @@ export function uninstall() {
     if (record.originalPrefs) save(join('restore.json'), record.originalPrefs);
     write(join('stop'), String(Date.now()));
     let servicePending = false;
-    if (record.service && !process.env.GRAVITYKIT_HOME) {
+    if (record.service && !process.env.ANTIGENIUS_HOME) {
       try {
         service(false, record.service);
       } catch (err) {

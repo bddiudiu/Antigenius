@@ -1,5 +1,5 @@
 {
-  "name": "gravitykit",
+  "name": "antigenius",
   "version": "0.1.0",
   "private": true,
   "description": "Local tools for Antigravity desktop and agy",
@@ -8,10 +8,10 @@
     "node": ">=22.13.0"
   },
   "bin": {
-    "gravitykit": "./bin/gravitykit.mjs"
+    "antigenius": "./bin/antigenius.mjs"
   },
   "scripts": {
-    "start": "node bin/gravitykit.mjs",
+    "start": "node bin/antigenius.mjs",
     "check": "node scripts/check.mjs",
     "test": "node --test --test-concurrency=2 test/*.test.mjs",
     "verify": "npm run check && npm run lint && npm test",

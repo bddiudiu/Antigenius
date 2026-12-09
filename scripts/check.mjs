@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'gravitykit-check-'));
-process.env.GRAVITYKIT_HOME = temp;
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'antigenius-check-'));
+process.env.ANTIGENIUS_HOME = temp;
 try {
   for (const dir of ['bin', 'src', 'test', 'scripts']) {
     for (const entry of fs.readdirSync(path.join(root, dir), { recursive: true })) {
@@ -18,9 +18,9 @@ try {
   const payload = await build();
   const { version } = await import('../src/io.mjs');
   assert.match(version(), /^\d+\.\d+\.\d+$/);
-  assert.ok(payload.render('x', 'y').includes('GravityKit'));
+  assert.ok(payload.render('x', 'y').includes('Antigenius'));
   await import('../src/broker.mjs');
-  const help = execFileSync(process.execPath, ['bin/gravitykit.mjs', 'help'], {
+  const help = execFileSync(process.execPath, ['bin/antigenius.mjs', 'help'], {
     cwd: root,
     encoding: 'utf8',
   });

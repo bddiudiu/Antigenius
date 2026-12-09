@@ -4,7 +4,7 @@ import { promisify } from 'node:util';
 import { acquire, join, root, save, json } from './io.mjs';
 
 const invoke = promisify(execFile);
-const originPattern = /^(?:https:\/\/github\.com\/|git@github\.com:)bddiudiu\/gravitykit(?:\.git)?$/i;
+const originPattern = /^(?:https:\/\/github\.com\/|git@github\.com:)bddiudiu\/Antigenius(?:\.git)?$/i;
 
 export function newer(remote, current) {
   const parse = (x) => /^(\d+)\.(\d+)\.(\d+)$/.exec(x)?.slice(1).map(Number);

@@ -38,7 +38,7 @@ test('native scheduled tasks persist, support edits, and preserve foreign change
   };
   const added = manageTask({ id, task: data, revision: context(id).revision });
   const task = added.tasks[0];
-  const target = '.gemini/config/sidecars/gravitykit-' + id + '-' + task.key + '/sidecar.json';
+  const target = '.gemini/config/sidecars/antigenius-' + id + '-' + task.key + '/sidecar.json';
   assert.equal(read(target).args[0], 'CRON_TZ=Asia/Taipei 15 8 * * 1-5');
   const next = manageTask({ id, task: { ...task, frequency: 'daily' }, revision: added.revision });
   assert.equal(next.tasks[0].key, task.key);

@@ -10,7 +10,7 @@ export function ports() {
         ? process.env.APPDATA || path.join(home, 'AppData/Roaming')
         : process.env.XDG_CONFIG_HOME || path.join(home, '.config');
   const folders = [dir];
-  if (process.env.WSL_DISTRO_NAME && !process.env.GRAVITYKIT_HOME) {
+  if (process.env.WSL_DISTRO_NAME && !process.env.ANTIGENIUS_HOME) {
     for (const user of names('/mnt/c/Users'))
       folders.push(path.join('/mnt/c/Users', user, 'AppData/Roaming'));
   }
@@ -207,7 +207,7 @@ export class Desktop {
     if (
       this.current?.id === id &&
       this.current.hash === bundle.hash &&
-      (await this.channel.evaluate('!!window.__gravityKit', id))
+      (await this.channel.evaluate('!!window.__antigenius', id))
     )
       return true;
     if (this.current?.id === id) {
@@ -244,7 +244,7 @@ export class Desktop {
     }
     if (session !== this.current) return;
     const args = JSON.stringify([msg.id, result, error]);
-    await this.channel.evaluate('window.__gravityKit?.reply(...' + args + ')', session.id);
+    await this.channel.evaluate('window.__antigenius?.reply(...' + args + ')', session.id);
   }
   async dispose(restore) {
     const session = this.current;
@@ -252,7 +252,7 @@ export class Desktop {
     try {
       if (session) {
         await this.channel.evaluate(
-          'window.__gravityKit?.dispose(' + JSON.stringify(restore || null) + ')',
+          'window.__antigenius?.dispose(' + JSON.stringify(restore || null) + ')',
           session.id,
         );
         await this.channel.call('Runtime.removeBinding', { name: session.name });

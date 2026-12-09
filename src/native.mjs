@@ -8,7 +8,7 @@ const run = promisify(execFile);
 const mac = process.platform === 'darwin';
 const win = process.platform === 'win32';
 async function command(program, args) {
-  if (process.env.GRAVITYKIT_HOME) throw new Error('Native actions disabled in isolated profiles');
+  if (process.env.ANTIGENIUS_HOME) throw new Error('Native actions disabled in isolated profiles');
   const { stdout } = await run(program, args, { timeout: 120000, windowsHide: true });
   return stdout.trim();
 }

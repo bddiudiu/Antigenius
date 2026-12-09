@@ -4,7 +4,7 @@ export function mount(api) {
     [
       t('Appearance', '界面外观'),
       [
-        ['active', 'GravityKit'],
+        ['active', 'Antigenius'],
         ['skin', t('Reading theme', '阅读主题')],
         [
           'language',
@@ -71,7 +71,7 @@ export function mount(api) {
     news = release;
     for (const entry of api.all('.gk-settings')) {
       entry.classList.toggle('gk-available', !!release?.available);
-      entry.title = release?.available ? t('Update available', '有可用更新') : 'GravityKit';
+      entry.title = release?.available ? t('Update available', '有可用更新') : 'Antigenius';
     }
   }
   function openSettings() {
@@ -83,7 +83,7 @@ export function mount(api) {
       mark(value);
       const item = value?.available ? '  →  ' + value.latest : '';
       note.replaceChildren(
-        h('strong', {}, 'GravityKit  ' + (value?.current || info.version) + item),
+        h('strong', {}, 'Antigenius  ' + (value?.current || info.version) + item),
         h('div', {}, value?.reason || value?.title || ''),
       );
       if (value?.available && !value.reason) {
@@ -171,7 +171,7 @@ export function mount(api) {
     );
   }
   api.openSettings = openSettings;
-  const launch = () => button('GravityKit', openSettings, { class: 'gk-settings' });
+  const launch = () => button('Antigenius', openSettings, { class: 'gk-settings' });
   const dock = launch();
   dock.id = 'gk-dock';
   document.body.append(dock);

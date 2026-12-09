@@ -172,7 +172,7 @@ export function mount(api) {
     document,
     'drop',
     (e) => {
-      const ref = e.dataTransfer?.getData('application/x-gravitykit-reference');
+      const ref = e.dataTransfer?.getData('application/x-antigenius-reference');
       if (!ref || e.altKey) return;
       const editor = e.target.closest('[contenteditable="true"],textarea');
       if (!editor || (!api.composer()?.contains(editor) && !editor.closest('.gk-project'))) return;
@@ -186,7 +186,7 @@ export function mount(api) {
     node.draggable = true;
     node.ondragstart = (e) => {
       if (e.altKey) return;
-      e.dataTransfer.setData('application/x-gravitykit-reference', id);
+      e.dataTransfer.setData('application/x-antigenius-reference', id);
       e.dataTransfer.setData('text/plain', '@' + id);
     };
   };
